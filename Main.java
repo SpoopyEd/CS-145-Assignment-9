@@ -15,5 +15,6 @@ public class Main {
         tree.add(2,"Rowley", "Geek Squad");
         tree.inOrder();
         tree.searchFor("Warehouse");
+        tree.searchNumber(1);
     }
 }

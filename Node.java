@@ -95,7 +95,6 @@ public class Node {
         search(root, search);
     }
     public void search(Node root, String search) { // traverses and prints in order
-        // try to convert to int for employee number search
         if (root == null) return; // if tree is empty
         if (search.equals(root.name) || search.equals(root.position)) { // if search matches name or position
             printInfo(root); // display info
@@ -103,6 +102,32 @@ public class Node {
         search(root.left, search);
         search(root.right, search);
         // code uses recursion to traverse in order
+    }
+    public void searchNumber(int search) { // traverses and prints in order
+        if (root == null) return; // if tree is empty
+        Node current = root;
+        while (true) {
+            if (current.employeeNumber == search) { // if number matches
+                System.out.println("Match Found:");
+                printInfo(current);
+                return;
+            }
+            if (current.employeeNumber < search) { // if bigger
+                if (current.right == null) { // if right is empty
+                    System.out.println("No matches found");
+                    return;
+                } else {
+                    current = current.right; // traverse right
+                }
+            } else { // if smaller
+                if (current.left == null) { // if left is empty
+                    System.out.println("No matches found");
+                    return;
+                } else {
+                    current = current.left; // traverse left
+                }
+            }
+        }
     }
 
     public void printInfo(Node root) { // prints nodes information
