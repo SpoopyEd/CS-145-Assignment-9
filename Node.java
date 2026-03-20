@@ -30,43 +30,49 @@ public class Node {
         this.left = left;
         this.right = right;
     }
-    public Node(int employeeNumber, String name, String position) {
+    public Node(int employeeNumber, String name, String position) { // test, set employee number
         this.employeeNumber = employeeNumber;
         this.name = name;
         this.position = position;
     }
-    public Node(int employeeNumber, String name, String position, Node left, Node right) {
+    public Node(int employeeNumber, String name, String position, Node left, Node right) { // test, set employee number
         this.employeeNumber = employeeNumber;
         this.name = name;
         this.position = position;
         this.left = left;
         this.right = right;
     }
-    public boolean isEmpty() {
+
+    public boolean isEmpty() { // needed?
         if (root == null) {
             return true;
         } else {
             return false;
         }
     }
-    public void inOrder() {
+
+    public void inOrder() { // method added for the purpose of being able to invoke the method on an object, recursion wouldn't work otherwise
         traverseIn(root);
     }
-    public void traverseIn(Node root) {
+
+    public void traverseIn(Node root) { // traverses and prints in order
     if (root == null) return; // if tree is empty
     traverseIn(root.left); // go left
-    printNum(root); // prints information
+    printNum(root); // prints information // test
     traverseIn(root.right); // go right
     // code uses recursion to traverse in order
     }
+
     public void printInfo(Node root) { // prints nodes information
     if (root == null) return; // if tree is empty
     System.out.printf("Node:%nEmployee Number: %d%nName: %s%nPosition: %s%n", root.employeeNumber, root.name, root.position);
     }
+
     public void printNum(Node root) { // test, prints employee number
     if (root == null) return; // if tree is empty
     System.out.printf("Node:%nEmployee Number: %d%n", root.employeeNumber);
     }
+
     public void add(String name, String position) {
         if (isEmpty() == true) {
             // adding to an empty tree
