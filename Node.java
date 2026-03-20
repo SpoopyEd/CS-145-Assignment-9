@@ -91,6 +91,20 @@ public class Node {
     // code uses recursion to traverse in post order
     }
 
+    public void searchFor(String search) { // method added for the purpose of being able to invoke the method on an object, recursion wouldn't work otherwise
+        search(root, search);
+    }
+    public void search(Node root, String search) { // traverses and prints in order
+        // try to convert to int for employee number search
+        if (root == null) return; // if tree is empty
+        if (search.equals(root.name) || search.equals(root.position)) { // if search matches name or position
+            printInfo(root); // display info
+        }
+        search(root.left, search);
+        search(root.right, search);
+        // code uses recursion to traverse in order
+    }
+
     public void printInfo(Node root) { // prints nodes information
     if (root == null) return; // if tree is empty
     System.out.printf("Node:%nEmployee Number: %d%nName: %s%nPosition: %s%n", root.employeeNumber, root.name, root.position);

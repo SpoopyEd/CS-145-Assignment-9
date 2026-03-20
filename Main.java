@@ -2,7 +2,7 @@
 // CS145
 // 3/16/26
 // Assignment 9, create a database using a binary search tree
-// Node holds EmployeeNumber representing employee EmployeeNumber: Employee Number, name, job position
+// Main
 
 public class Main {
     public static void main(String[] args) {
@@ -14,7 +14,6 @@ public class Main {
         tree.add(5,"Greg", "Sales");
         tree.add(2,"Rowley", "Geek Squad");
         tree.inOrder();
-        tree.preOrder();
-        tree.postOrder(); 
+        tree.searchFor("Warehouse");
     }
 }
