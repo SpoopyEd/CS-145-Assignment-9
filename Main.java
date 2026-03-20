@@ -7,9 +7,12 @@
 public class Main {
     public static void main(String[] args) {
         Node tree = new Node();
-        tree.add("Eduardo", "Warehouse");
-        tree.add("Greg", "Sales");
-        tree.add("Rowley", "Geek Squad");
-
+        tree.add(1,"Eduardo", "Warehouse");
+        tree.add(2,"Greg", "Sales");
+        tree.add(3,"Rowley", "Geek Squad");
+        tree.add(1,"Eduardo", "Warehouse");
+        tree.add(2,"Greg", "Sales");
+        tree.add(3,"Rowley", "Geek Squad");
+        tree.inOrder();
     }
 }

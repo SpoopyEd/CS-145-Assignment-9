@@ -2,29 +2,41 @@
 // CS145
 // 3/16/26
 // Assignment 9, create a database using a binary search tree
-// Node holds EmployeeNumber representing employee data: 
+// Node holds employeeNumber representing employee data: 
 // Employee Number, name, job position
 
 import java.security.SecureRandom;
 
 public class Node {
     private static final SecureRandom randomNumbers = new SecureRandom();
-    int EmployeeNumber;
+    int employeeNumber;
     String name;
     String position;
     Node left = null;
     Node right = null;
     Node root = null;
     public Node() {
-        EmployeeNumber = randomNumbers.nextInt(100);
+        //employeeNumber = randomNumbers.nextInt(100);
     }
     public Node(String name, String position) {
-        EmployeeNumber = randomNumbers.nextInt(100);
+        employeeNumber = randomNumbers.nextInt(100);
         this.name = name;
         this.position = position;
     }
     public Node(String name, String position, Node left, Node right) {
-        EmployeeNumber = randomNumbers.nextInt(100);
+        employeeNumber = randomNumbers.nextInt(100);
+        this.name = name;
+        this.position = position;
+        this.left = left;
+        this.right = right;
+    }
+    public Node(int employeeNumber, String name, String position) {
+        this.employeeNumber = employeeNumber;
+        this.name = name;
+        this.position = position;
+    }
+    public Node(int employeeNumber, String name, String position, Node left, Node right) {
+        this.employeeNumber = employeeNumber;
         this.name = name;
         this.position = position;
         this.left = left;
@@ -37,23 +49,41 @@ public class Node {
             return false;
         }
     }
+    public void inOrder() {
+        traverseIn(root);
+    }
+    public void traverseIn(Node root) {
+    if (root == null) return; // if tree is empty
+    traverseIn(root.left); // go left
+    printNum(root); // prints information
+    traverseIn(root.right); // go right
+    // code uses recursion to traverse in order
+    }
+    public void printInfo(Node root) { // prints nodes information
+    if (root == null) return; // if tree is empty
+    System.out.printf("Node:%nEmployee Number: %d%nName: %s%nPosition: %s%n", root.employeeNumber, root.name, root.position);
+    }
+    public void printNum(Node root) { // test, prints employee number
+    if (root == null) return; // if tree is empty
+    System.out.printf("Node:%nEmployee Number: %d%n", root.employeeNumber);
+    }
     public void add(String name, String position) {
         if (isEmpty() == true) {
             // adding to an empty tree
             root = new Node (name, position);
-            System.out.printf("New Root Node:%nEmployee Number: %d%nName: %s%nPosition: %s%n", root.EmployeeNumber, name, position);
+            System.out.printf("New Root Node:%nEmployee Number: %d%nName: %s%nPosition: %s%n", root.employeeNumber, name, position);
         } else {
             // adding to the end of an existing tree
             Node current = root;
             while (true) {
-                if (current.EmployeeNumber == EmployeeNumber) {
-                    System.out.println("Duplicate found, EmployeeNumber not inserted");
+                if (current.employeeNumber == employeeNumber) {
+                    System.out.println("Duplicate found, employeeNumber not inserted");
                     return;
                 }
-                if (current.EmployeeNumber < EmployeeNumber) { // if bigger
+                if (current.employeeNumber < employeeNumber) { // if bigger
                     if (current.right == null) { // if right is empty
                         current.right = new Node(name, position); // insert to the right
-                        System.out.printf("Node Inserted Right:%nEmployee Number: %d%nName: %s%nPosition: %s%n", current.right.EmployeeNumber, name, position);
+                        System.out.printf("Node Inserted Right:%nEmployee Number: %d%nName: %s%nPosition: %s%n", current.right.employeeNumber, name, position);
                         return;
                     } else {
                         current = current.right; // traverse right
@@ -61,10 +91,45 @@ public class Node {
                 } else { // if smaller
                     if (current.left == null) { // if left is empty
                         current.left = new Node(name, position); // insert to the left
-                        System.out.printf("Node Inserted Left:%nEmployee Number: %d%nName: %s%nPosition: %s%n", current.left.EmployeeNumber, name, position);
+                        System.out.printf("Node Inserted Left:%nEmployee Number: %d%nName: %s%nPosition: %s%n", current.left.employeeNumber, name, position);
                         return;
                     } else {
                         current = current.left; // traverse left
+                    }
+                }
+            }
+        }
+    }
+    public void add(int employeeNumber, String name, String position) { // test add method, for adding with set employee number
+        if (isEmpty() == true) {
+            // adding to an empty tree
+            root = new Node (employeeNumber, name, position);
+            System.out.printf("New Root Node:%nEmployee Number: %d%nName: %s%nPosition: %s%n", root.employeeNumber, name, position);
+        } else {
+            // adding to the end of an existing tree
+            Node current = root;
+            while (true) {
+                if (current.employeeNumber == employeeNumber) {
+                    System.out.println("Duplicate found, employeeNumber not inserted");
+                    return;
+                }
+                if (current.employeeNumber < employeeNumber) { // if bigger
+                    if (current.right == null) { // if right is empty
+                        current.right = new Node(employeeNumber, name, position); // insert to the right
+                        System.out.printf("Node Inserted Right:%nEmployee Number: %d%n", current.right.employeeNumber);
+                        return;
+                    } else {
+                        current = current.right; // traverse right
+                        System.out.println("Traverse Right");
+                    }
+                } else { // if smaller
+                    if (current.left == null) { // if left is empty
+                        current.left = new Node(employeeNumber, name, position); // insert to the left
+                        System.out.printf("Node Inserted Left:%nEmployee Number: %d%n", current.left.employeeNumber);
+                        return;
+                    } else {
+                        current = current.left; // traverse left
+                        System.out.println("Traverse Left");
                     }
                 }
             }
