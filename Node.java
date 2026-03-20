@@ -52,15 +52,43 @@ public class Node {
     }
 
     public void inOrder() { // method added for the purpose of being able to invoke the method on an object, recursion wouldn't work otherwise
+        System.out.println("In Order:");
         traverseIn(root);
+        System.out.println();
     }
-
     public void traverseIn(Node root) { // traverses and prints in order
     if (root == null) return; // if tree is empty
     traverseIn(root.left); // go left
     printNum(root); // prints information // test
     traverseIn(root.right); // go right
     // code uses recursion to traverse in order
+    }
+
+    public void preOrder() { // method added for the purpose of being able to invoke the method on an object, recursion wouldn't work otherwise
+        System.out.println("Pre Order:");
+        traversePre(root);
+        System.out.println();
+    }
+
+    public void traversePre(Node root) { // traverses and prints in pre order
+    if (root == null) return; // if tree is empty
+    printNum(root); // prints information // test
+    traversePre(root.left); // go left
+    traversePre(root.right); // go right
+    // code uses recursion to traverse in pre order
+    }
+
+    public void postOrder() { // method added for the purpose of being able to invoke the method on an object, recursion wouldn't work otherwise
+        System.out.println("Post Order:");
+        traversePost(root);
+        System.out.println();
+    }
+    public void traversePost(Node root) { // traverses and prints in post order
+    if (root == null) return; // if tree is empty
+    traversePost(root.left); // go left
+    traversePost(root.right); // go right
+    printNum(root); // prints information // test
+    // code uses recursion to traverse in post order
     }
 
     public void printInfo(Node root) { // prints nodes information
