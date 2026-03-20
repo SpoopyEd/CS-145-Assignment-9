@@ -10,7 +10,7 @@ public class Database {
     public static Scanner input = new Scanner(System.in);  // create a Scanner object
     public static void userMenu() {
         Node tree = new Node();
-        // test starter database
+        // starter database
         tree.add(3,"Eduardo", "Warehouse");
         tree.add(4,"Greg", "Sales");
         tree.add(6,"Rowley", "Geek Squad");
@@ -54,10 +54,11 @@ public class Database {
             }
         }
     }
+    // prompts
     public static Node addPrompt(Node tree) { // prompt for adding employee
-        System.out.print("What is the employee number of the new employee?: "); // test
-        int employeeNumber = input.nextInt(); // test
-        input.nextLine(); // test
+        System.out.print("What is the employee number of the new employee?: ");
+        int employeeNumber = input.nextInt();
+        input.nextLine(); // clears input
         System.out.print("What is the name of the new employee?: ");
         String name = input.nextLine();
         System.out.print("What is the position of the new employee?: ");
@@ -65,7 +66,7 @@ public class Database {
         tree.add(employeeNumber, name, position);
         return tree;
     }
-    public static void searchPrompt(Node tree) { // prompt for searching for a contact
+    public static void searchPrompt(Node tree) { // prompt for searching for an employee
         boolean menu = true;
         while (menu == true) { // keep menu looping
             System.out.println("What would you like to search for?");
