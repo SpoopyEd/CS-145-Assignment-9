@@ -2,7 +2,7 @@
 // CS145
 // 3/16/26
 // Assignment 9, create a database using a binary search tree
-// Node holds employeeNumber representing employee data: 
+// Node holds data representing employee data: 
 // Employee Number, name, job position
 
 import java.security.SecureRandom;
@@ -103,7 +103,7 @@ public class Node {
         search(root.right, search);
         // code uses recursion to traverse in order
     }
-    public void searchNumber(int search) { // traverses and prints in order
+    public void searchNumber(int search) { // searches for employee number given
         if (root == null) return; // if tree is empty
         Node current = root;
         while (true) {

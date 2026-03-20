@@ -6,15 +6,6 @@
 
 public class Main {
     public static void main(String[] args) {
-        Node tree = new Node();
-        tree.add(3,"Eduardo", "Warehouse");
-        tree.add(4,"Greg", "Sales");
-        tree.add(6,"Rowley", "Geek Squad");
-        tree.add(1,"Eduardo", "Warehouse");
-        tree.add(5,"Greg", "Sales");
-        tree.add(2,"Rowley", "Geek Squad");
-        tree.inOrder();
-        tree.searchFor("Warehouse");
-        tree.searchNumber(1);
+        Database.userMenu();
     }
 }
